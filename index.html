@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD naiyana </title>
+    <style>
+        :root {
+            --primary-color: #ff8fa3;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .card-container {
+            width: 90%; /* ขยายตามหน้าจอมือถือ */
+            max-width: 450px; /* ขนาดสูงสุดเมื่อดูในคอม */
+            height: 600px; /* เพิ่มความสูงการ์ด */
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease, opacity 0.4s ease;
+            text-align: center;
+            border: 2px solid #ffb3c1;
+        }
+
+        /* สถานะหน้าต่างๆ */
+        .page.hidden {
+            transform: rotateY(90deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page.active {
+            transform: rotateY(0deg);
+            opacity: 1;
+            z-index: 2;
+        }
+
+        h2 { color: #ff4d6d; margin-top: 0; }
+        p { color: #594157; line-height: 1.6; font-size: 1.1rem; }
+
+        .photo {
+            width: 180px;
+            height: 180px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 4px dashed var(--primary-color);
+        }
+
+        .btn-next {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-next:hover { background-color: #ff4d6d; transform: scale(1.05); }
+
+        /* หัวใจเล็กๆ พื้นหลัง */
+        .bg-heart {
+            position: absolute;
+            color: #ffb3c1;
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="page active" id="p1">
+        <h1 style="font-size: 4rem;">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaCoxTz3LhVJKjuVwW9Onfji2nvZiSooKCEw&s" class="photo" alt="รูปแมว">
+        </h1>           
+            <h2>ก๊อก ก๊อก ก๊อก!</h2>
+            <p>วันนี้มีพัสดุพิเศษมาส่งครับ <br> ลองเปิดดูสิ...</p>
+            <button class="btn-next" onclick="nextPage(1, 2)">เปิดกล่อง</button>
+        </div>
+
+        <div class="page hidden" id="p2">
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: 100%; box-sizing: border-box; padding: 20px;">
+        
+        <div style="width: 100%; height: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 10px;">
+            <img src="" 
+                 alt="Our Collage" 
+                 style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; border: 4px solid var(--primary-color);">
+        </div>
+            <div style="text-align: center; margin-bottom: 10px;">
+            <h2 style="font-size: 1.5rem; margin: 0 0 5px 0; color: #ff4d6d;">Happy Birthday นะ!</h2>
+            <p style="font-size: 1rem; line-height: 1.4; margin: 0; color: #594157;">ขอให้ปีนี้เป็นปีที่ใจดีกับอ้วน <br> เหมือนที่อ้วนใจดีกับเค้านะ</p>
+            </div>
+
+        <button class="btn-next" onclick="nextPage(2, 3)" style="padding: 10px 25px; font-size: 1rem;">
+            อ่านต่อ ❤️
+        </button>
+
+    </div>
+</div>
+
+        <div class="page hidden" id="p3">
+            <h2>ความในใจ...</h2>
+            <p>ขอบคุณที่เข้ามาในชีวิตผมนะ <br> ไม่ต้องคิดมากคิดว่าตัวเองไม่มีค่า <br> ผมและครอบครัวคุณพี่กายก็อยู่ข้างๆอ้วนนะ</p>
+            <button class="btn-next" onclick="nextPage(3, 4)">หน้าสุดท้าย</button>
+        </div>
+
+        <div class="page hidden" id="p4">
+            <h1 style="font-size: 3rem;">❤️</h1>
+            <h2>รักพี่นานะครับ</h2>
+            <p>ขอเงินหน่อยยยย ! <br> (ไก่ทอด)</p>
+            <button class="btn-next" onclick="nextPage(4, 1)">เริ่มใหม่อีกรอบ</button>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(current, next) {
+            document.getElementById('p' + current).classList.add('hidden');
+            document.getElementById('p' + current).classList.remove('active');
+            
+            setTimeout(() => {
+                document.getElementById('p' + next).classList.remove('hidden');
+                document.getElementById('p' + next).classList.add('active');
+            }, 300);
+        }
+
+        // สร้างหัวใจลอยๆ พื้นหลัง
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '🐶';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
